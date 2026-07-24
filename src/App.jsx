@@ -44,7 +44,7 @@ export default function App() {
     const activeId = active.id;
     const overId = over.id;
 
-    // Find which column the task currently belongs to
+    // to find which column the task currently belongs to
     let sourceColumn = null;
     let targetColumnKey = null;
 
@@ -54,11 +54,11 @@ export default function App() {
       }
     });
 
-    // If 'over.id' is a column itself (e.g., "todo", "progress", "done")
+    
     if (columns[overId]) {
       targetColumnKey = overId;
     } else {
-      // If dropped over another task, find which column that task is in
+      // if dropped over another task find which column that task is in
       Object.keys(columns).forEach((colKey) => {
         if (columns[colKey].some((task) => task.id === overId)) {
           targetColumnKey = colKey;
